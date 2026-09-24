@@ -1,0 +1,6 @@
+{
+  "seed": "abababababababababababababababababababababababababababababababab",
+  "message": "test message for Schnorr-secp256k1",
+  "message_hex": "74657374206d65737361676520666f72205363686e6f72722d736563703235366b31",
+  "expected_behavior": "keygen \u2192 sign \u2192 verify succeeds"
+}

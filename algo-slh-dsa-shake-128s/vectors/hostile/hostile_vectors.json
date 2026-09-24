@@ -1,0 +1,135 @@
+{
+  "malformed_empty_message": {
+    "description": "Empty message input",
+    "data_hex": "",
+    "data_length": 0,
+    "data_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "expected_behavior": "reject or handle gracefully"
+  },
+  "malformed_null_bytes": {
+    "description": "All-null message",
+    "data_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "data_length": 64,
+    "data_sha256": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b",
+    "expected_behavior": "produce valid signature (null is valid input)"
+  },
+  "malformed_max_bytes": {
+    "description": "All-0xFF message",
+    "data_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "data_length": 64,
+    "data_sha256": "8667e718294e9e0df1d30600ba3eeb201f764aad2dad72748643e4a285e1d1f7",
+    "expected_behavior": "produce valid signature"
+  },
+  "boundary_min_seed": {
+    "description": "31-byte seed (below minimum)",
+    "data_hex": "00000000000000000000000000000000000000000000000000000000000000",
+    "data_length": 31,
+    "data_sha256": "fd08be957bda07dc529ad8100df732f9ce12ae3e42bcda6acabe12c02dfd6989",
+    "expected_behavior": "reject with InvalidLength"
+  },
+  "boundary_exact_seed": {
+    "description": "Exactly 32-byte seed",
+    "data_hex": "abababababababababababababababababababababababababababababababab",
+    "data_length": 32,
+    "data_sha256": "9a2db2e23f1504cd056606553ac049c5e718e8f9ce9233876df1a7a1821af885",
+    "expected_behavior": "accept and produce keys"
+  },
+  "boundary_large_seed": {
+    "description": "1024-byte seed",
+    "data_hex": "cdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcdcd...",
+    "data_length": 1024,
+    "data_sha256": "cfa35bcc2f57149955e5e4f666e1bda1318596e8b6306e9055087643beb9f190",
+    "expected_behavior": "accept (use first 32 bytes)"
+  },
+  "attack_repeated_pattern": {
+    "description": "Repeated 4-byte pattern",
+    "data_hex": "deadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeefdeadbeef...",
+    "data_length": 1024,
+    "data_sha256": "326e228882b798cecdd5fb44fddc9a7f843014a517611a71bcc6b3c838cf9e7f",
+    "expected_behavior": "produce valid but distinguishable signature"
+  },
+  "attack_sequential": {
+    "description": "Sequential byte values",
+    "data_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f202122232425262728292a2b2c2d2e2f303132333435363738393a3b3c3d3e3f404142434445464748494a4b4c4d4e4f505152535455565758595a5b5c5d5e5f606162636465666768696a6b6c6d6e6f707172737475767778797a7b7c7d7e7f...",
+    "data_length": 1024,
+    "data_sha256": "785b0751fc2c53dc14a4ce3d800e69ef9ce1009eb327ccf458afe09c242c26c9",
+    "expected_behavior": "produce valid signature"
+  },
+  "related_key_zero": {
+    "description": "All-zero key material",
+    "data_hex": "0000000000000000000000000000000000000000000000000000000000000000",
+    "data_length": 32,
+    "data_sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+    "expected_behavior": "reject or produce distinct output"
+  },
+  "related_key_one": {
+    "description": "Single-bit key difference",
+    "data_hex": "0100000000000000000000000000000000000000000000000000000000000000",
+    "data_length": 32,
+    "data_sha256": "01d0fabd251fcbbe2b93b4b927b26ad2a1a99077152e45ded1e678afa45dbec5",
+    "expected_behavior": "produce distinct signature from zero key"
+  },
+  "related_key_ff": {
+    "description": "All-0xFF key material",
+    "data_hex": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "data_length": 32,
+    "data_sha256": "af9613760f72635fbdb44a5a0a63c39f12af30f950a6ee5c971be188e89c4051",
+    "expected_behavior": "produce valid but distinct signature"
+  },
+  "chosen_prefix_a": {
+    "description": "Chosen input: all 'A'",
+    "data_hex": "41414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141",
+    "data_length": 64,
+    "data_sha256": "d53eda7a637c99cc7fb566d96e9fa109bf15c478410a3f5eb4d4c4e26cd081f6",
+    "expected_behavior": "produce valid signature"
+  },
+  "chosen_prefix_b": {
+    "description": "Chosen input: all 'B'",
+    "data_hex": "42424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242",
+    "data_length": 64,
+    "data_sha256": "c422e7070cb1cb455b5de9afee0d975e303d0239c72030cd7414ab5c382d3ae8",
+    "expected_behavior": "produce different signature from prefix_a"
+  },
+  "chosen_collision_attempt": {
+    "description": "Concatenated chosen inputs",
+    "data_hex": "4141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414141414142424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242",
+    "data_length": 128,
+    "data_sha256": "649e09ed0a79e037c82aacb3eecc611d3c3a1a35e15c785e0e90f5cbb530335c",
+    "expected_behavior": "produce distinct signature"
+  },
+  "state_reuse": {
+    "description": "State manipulation: repeated 0xAA",
+    "data_hex": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "data_length": 128,
+    "data_sha256": "55dbd20dff3ae84c9bc6bcd1546194d272793727ca6c03585a8804178b640342",
+    "expected_behavior": "handle without state corruption"
+  },
+  "exhaustion_1mb": {
+    "description": "1MB message (resource exhaustion attempt)",
+    "data_hex": "4242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242424242...",
+    "data_length": 1048576,
+    "data_sha256": "5ae9782017a68037004b2bf806c77d324db4d915ed3725d84eb3121b2ad16061",
+    "expected_behavior": "complete without crash"
+  },
+  "protocol_truncated_sig": {
+    "description": "Truncated signature (32 bytes instead of 64)",
+    "data_hex": "0101010101010101010101010101010101010101010101010101010101010101",
+    "data_length": 32,
+    "data_sha256": "72cd6e8422c407fb6d098690f1130b7ded7ec2f7f5e1d30bd9d521f015363793",
+    "expected_behavior": "reject as malformed"
+  },
+  "protocol_extended_sig": {
+    "description": "Extended signature (128 bytes instead of 64)",
+    "data_hex": "0101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101010101",
+    "data_length": 128,
+    "data_sha256": "7eb24a18990ee4c958c89773da6cc9fbc5c278357762d02ec6ab947eb28726ff",
+    "expected_behavior": "reject as malformed"
+  },
+  "protocol_zero_sig": {
+    "description": "All-zero signature",
+    "data_hex": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "data_length": 64,
+    "data_sha256": "f5a5fd42d16a20302798ef6ed309979b43003d2320d9f0e8ea9831a92759fb4b",
+    "expected_behavior": "reject verification"
+  }
+}

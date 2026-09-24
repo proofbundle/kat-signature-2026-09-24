@@ -1,0 +1,57 @@
+{
+  "algorithm": "MuSig2-P-256",
+  "category": "THRESHOLD",
+  "type": "state_manipulation",
+  "generated": "2026-09-24T18:26:17Z",
+  "vectors": [
+    {
+      "id": "sm-001",
+      "description": "Nonce reuse",
+      "input": {
+        "nonce": "0102030405060708",
+        "ops": 2
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "sm-002",
+      "description": "State rollback",
+      "input": {
+        "snap": "s1"
+      },
+      "expected": "detect"
+    },
+    {
+      "id": "sm-003",
+      "description": "Concurrent ops",
+      "input": {
+        "parallel": 4
+      },
+      "expected": "no_interference"
+    },
+    {
+      "id": "sm-004",
+      "description": "Cross-protocol key reuse",
+      "input": {
+        "key": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "protos": [
+          "p1",
+          "p2"
+        ]
+      },
+      "expected": "domain_sep"
+    },
+    {
+      "id": "sm-005",
+      "description": "State corruption",
+      "input": {
+        "corrupted": [
+          0,
+          15,
+          31
+        ]
+      },
+      "expected": "detect"
+    }
+  ]
+}

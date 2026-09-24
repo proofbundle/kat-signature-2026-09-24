@@ -1,0 +1,88 @@
+{
+  "algorithm": "MuSig2-P-256",
+  "category": "THRESHOLD",
+  "type": "boundary_conditions",
+  "generated": "2026-09-24T18:26:17Z",
+  "vectors": [
+    {
+      "id": "bc-001",
+      "description": "Zero-length msg",
+      "input": {
+        "msg_hex": ""
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "bc-002",
+      "description": "Single byte",
+      "input": {
+        "msg_hex": "00"
+      },
+      "expected": "process"
+    },
+    {
+      "id": "bc-003",
+      "description": "Max uint8",
+      "input": {
+        "msg_hex": "ff"
+      },
+      "expected": "process"
+    },
+    {
+      "id": "bc-004",
+      "description": "Key-size msg",
+      "input": {
+        "msg_hex": "0000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": "process"
+    },
+    {
+      "id": "bc-005",
+      "description": "Over key size",
+      "input": {
+        "msg_hex": "000000000000000000000000000000000000000000000000000000000000000000"
+      },
+      "expected": "split"
+    },
+    {
+      "id": "bc-006",
+      "description": "Empty identity",
+      "input": {
+        "id_hex": ""
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "bc-007",
+      "description": "Max identity 256B",
+      "input": {
+        "id_hex": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "expected": "process"
+    },
+    {
+      "id": "bc-008",
+      "description": "Overflow 257B",
+      "input": {
+        "id_hex": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "bc-009",
+      "description": "Zero nonce",
+      "input": {
+        "nonce_hex": "0000000000000000"
+      },
+      "expected": "process"
+    },
+    {
+      "id": "bc-010",
+      "description": "Max nonce",
+      "input": {
+        "nonce_hex": "ffffffffffffffff"
+      },
+      "expected": "process"
+    }
+  ]
+}

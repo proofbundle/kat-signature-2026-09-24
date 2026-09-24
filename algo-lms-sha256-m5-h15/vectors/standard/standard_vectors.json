@@ -1,0 +1,6 @@
+{
+  "seed": "abababababababababababababababababababababababababababababababab",
+  "message": "test message for LMS-SHA256-M5-H15",
+  "message_hex": "74657374206d65737361676520666f72204c4d532d5348413235362d4d352d483135",
+  "expected_behavior": "keygen \u2192 sign \u2192 verify succeeds"
+}

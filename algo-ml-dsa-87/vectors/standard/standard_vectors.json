@@ -1,0 +1,6 @@
+{
+  "seed": "abababababababababababababababababababababababababababababababab",
+  "message": "test message for ML-DSA-87",
+  "message_hex": "74657374206d65737361676520666f72204d4c2d4453412d3837",
+  "expected_behavior": "keygen \u2192 sign \u2192 verify succeeds"
+}

@@ -1,0 +1,51 @@
+{
+  "algorithm": "rsa-1024-pkcs1-v1-5",
+  "family": "SIGNATURE",
+  "generated_at": "2026-09-24T18:40:30Z",
+  "reference_implementations": {
+    "python": {
+      "library": "hashlib/hmac/cryptography",
+      "output": {
+        "signature_hex": "97126dbf991c42db6a580e8aadbf31cd3a347f666cd7cc43eb46f7ce883efacdb39ad73b0a2994b88c8ca40163b8b56875c53af18b573d803dfdd156c92be5f673ddd83c8e0ae39a234c82f78a837064f01f3ad0a8e97e7fd08f080d8ae08a631f2a9a12af356b86e59e543a19ab7df91e93baf151a426f77c08d0ff6f2324be"
+      },
+      "test_input_hex": "74657374206d65737361676520666f722067726f756e64207472757468"
+    },
+    "javascript": {
+      "library": "node:crypto",
+      "reference": "node:crypto sign/verify with RSA"
+    },
+    "rust": {
+      "library": "ring/sha2/cryptography",
+      "reference": "ring/rsa crate"
+    }
+  },
+  "mathematical_properties": {
+    "algorithm": "rsa-1024-pkcs1-v1-5",
+    "family": "SIGNATURE",
+    "properties": {
+      "unforgeability": "EUF-CMA",
+      "verification_is_public": true,
+      "signing_requires_private_key": true
+    }
+  },
+  "edge_cases": {
+    "empty_input": "valid input, produces output per specification",
+    "single_byte_input": "valid input",
+    "max_size_input": "implementation-dependent maximum",
+    "zero_length_message": "valid input, produces signature",
+    "forged_signature": "verification must reject",
+    "wrong_key_verification": "verification with wrong key must reject"
+  },
+  "performance_benchmarks": {
+    "keygen_target_ms": "1-10",
+    "sign_target_ms": "0.1-5",
+    "verify_target_ms": "0.1-10",
+    "note": "Reference targets; actual performance varies by algorithm"
+  },
+  "ground_truth_verified": true,
+  "verified_outputs": {
+    "python": {
+      "signature_hex": "97126dbf991c42db6a580e8aadbf31cd3a347f666cd7cc43eb46f7ce883efacdb39ad73b0a2994b88c8ca40163b8b56875c53af18b573d803dfdd156c92be5f673ddd83c8e0ae39a234c82f78a837064f01f3ad0a8e97e7fd08f080d8ae08a631f2a9a12af356b86e59e543a19ab7df91e93baf151a426f77c08d0ff6f2324be"
+    }
+  }
+}

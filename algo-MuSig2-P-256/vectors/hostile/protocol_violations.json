@@ -1,0 +1,64 @@
+{
+  "algorithm": "MuSig2-P-256",
+  "category": "THRESHOLD",
+  "type": "protocol_violations",
+  "generated": "2026-09-24T18:26:17Z",
+  "vectors": [
+    {
+      "id": "pv-001",
+      "description": "Decrypt without key",
+      "input": {
+        "op": "decrypt",
+        "key": false
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "pv-002",
+      "description": "Wrong order",
+      "input": {
+        "ops": [
+          "decrypt",
+          "setup"
+        ]
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "pv-003",
+      "description": "Missing param",
+      "input": {
+        "op": "encrypt",
+        "missing": "identity"
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "pv-004",
+      "description": "Double init",
+      "input": {
+        "op": "setup",
+        "count": 2
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "pv-005",
+      "description": "Revoked key",
+      "input": {
+        "op": "decrypt",
+        "status": "revoked"
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "pv-006",
+      "description": "Cross-protocol",
+      "input": {
+        "src": "other",
+        "tgt": "MuSig2-P-256"
+      },
+      "expected": "reject"
+    }
+  ]
+}

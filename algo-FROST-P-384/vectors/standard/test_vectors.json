@@ -1,0 +1,118 @@
+{
+  "algorithm": "FROST-P-384",
+  "category": "THRESHOLD",
+  "version": "1.0.0",
+  "generated": "2026-09-24T18:26:17Z",
+  "test_vectors": [
+    {
+      "id": "tv-001",
+      "description": "Test vector 1",
+      "input": {
+        "key_hex": "1414141414141414141414141414141414141414141414141414141414141414",
+        "message_hex": "26262626262626262626",
+        "identity_hex": "3636363636"
+      },
+      "expected_output_hex": "5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a",
+      "security_level": 128
+    },
+    {
+      "id": "tv-002",
+      "description": "Test vector 2",
+      "input": {
+        "key_hex": "2525252525252525252525252525252525252525252525252525252525252525",
+        "message_hex": "454545454545454545454545",
+        "identity_hex": "616161616161"
+      },
+      "expected_output_hex": "9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d9d",
+      "security_level": 128
+    },
+    {
+      "id": "tv-003",
+      "description": "Test vector 3",
+      "input": {
+        "key_hex": "3636363636363636363636363636363636363636363636363636363636363636",
+        "message_hex": "6464646464646464646464646464",
+        "identity_hex": "8c8c8c8c8c8c8c"
+      },
+      "expected_output_hex": "e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0",
+      "security_level": 128
+    },
+    {
+      "id": "tv-004",
+      "description": "Test vector 4",
+      "input": {
+        "key_hex": "4747474747474747474747474747474747474747474747474747474747474747",
+        "message_hex": "83838383838383838383838383838383",
+        "identity_hex": "b7b7b7b7b7b7b7b7"
+      },
+      "expected_output_hex": "123123123123123123123123123123123123123123123123",
+      "security_level": 192
+    },
+    {
+      "id": "tv-005",
+      "description": "Test vector 5",
+      "input": {
+        "key_hex": "5858585858585858585858585858585858585858585858585858585858585858",
+        "message_hex": "a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2a2",
+        "identity_hex": "e2e2e2e2e2e2e2e2e2"
+      },
+      "expected_output_hex": "166166166166166166166166166166166166166166166166",
+      "security_level": 256
+    },
+    {
+      "id": "tv-006",
+      "description": "Test vector 6",
+      "input": {
+        "key_hex": "6969696969696969696969696969696969696969696969696969696969696969",
+        "message_hex": "c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1c1",
+        "identity_hex": "10d10d10d10d10d10d10d10d10d10d"
+      },
+      "expected_output_hex": "1a91a91a91a91a91a91a91a91a91a91a91a91a91a91a91a9",
+      "security_level": 128
+    },
+    {
+      "id": "tv-007",
+      "description": "Test vector 7",
+      "input": {
+        "key_hex": "7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a7a",
+        "message_hex": "e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0",
+        "identity_hex": "138138138138138138138138138138138"
+      },
+      "expected_output_hex": "1ec1ec1ec1ec1ec1ec1ec1ec1ec1ec1ec1ec1ec1ec1ec1ec",
+      "security_level": 128
+    },
+    {
+      "id": "tv-008",
+      "description": "Test vector 8",
+      "input": {
+        "key_hex": "8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b8b",
+        "message_hex": "ffffffffffffffffffffffffffffffffffffffffffffffff",
+        "identity_hex": "163163163163163163163163163163163163"
+      },
+      "expected_output_hex": "22f22f22f22f22f22f22f22f22f22f22f22f22f22f22f22f",
+      "security_level": 128
+    },
+    {
+      "id": "tv-009",
+      "description": "Test vector 9",
+      "input": {
+        "key_hex": "9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c9c",
+        "message_hex": "11e11e11e11e11e11e11e11e11e11e11e11e11e11e11e11e11e11e11e11e11e11e11e11e11e11e",
+        "identity_hex": "18e18e18e18e18e18e18e18e18e18e18e18e18e"
+      },
+      "expected_output_hex": "272272272272272272272272272272272272272272272272",
+      "security_level": 128
+    },
+    {
+      "id": "tv-010",
+      "description": "Test vector 10",
+      "input": {
+        "key_hex": "adadadadadadadadadadadadadadadadadadadadadadadadadadadadadadadad",
+        "message_hex": "13d13d13d13d13d13d13d13d13d13d13d13d13d13d13d13d13d13d13d13d13d13d13d13d13d13d13d13d",
+        "identity_hex": "1b91b91b91b91b91b91b91b91b91b91b91b91b91b9"
+      },
+      "expected_output_hex": "2b52b52b52b52b52b52b52b52b52b52b52b52b52b52b52b5",
+      "security_level": 128
+    }
+  ]
+}

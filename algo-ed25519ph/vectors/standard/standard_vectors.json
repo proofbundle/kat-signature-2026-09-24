@@ -1,0 +1,6 @@
+{
+  "seed": "abababababababababababababababababababababababababababababababab",
+  "message": "test message for Ed25519ph",
+  "message_hex": "74657374206d65737361676520666f7220456432353531397068",
+  "expected_behavior": "keygen \u2192 sign \u2192 verify succeeds"
+}

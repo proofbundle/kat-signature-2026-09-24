@@ -1,0 +1,53 @@
+{
+  "algorithm": "ed448ctx",
+  "family": "SIGNATURE",
+  "generated_at": "2026-09-24T18:40:30Z",
+  "reference_implementations": {
+    "python": {
+      "library": "hashlib/hmac/cryptography",
+      "output": {
+        "signature_hex": "0e75b4e5cb7863c121dc8f64a45d968aab3efb5420ec1ec6a994b708ef3370df0e62171aee59c47e4dc220b7569c127418619d4b208871a1801ebee46f981390614c82fc5cca9cc45c90193b5881da0ebb59619ead3bcf234a3ac9bd1a706f145463bf1f2cd9171efb17fd63f3a7bb962c00",
+        "public_key_hex": "49e4e346f05417871a613a335a59be098380aea14a65895b79b0199bbc564a1379bbaea74195ac036afa189de0072115107de732c2f6964100"
+      },
+      "test_input_hex": "74657374206d65737361676520666f722067726f756e64207472757468"
+    },
+    "javascript": {
+      "library": "node:crypto",
+      "reference": "external library required"
+    },
+    "rust": {
+      "library": "ring/sha2/cryptography",
+      "reference": "ring/rsa crate"
+    }
+  },
+  "mathematical_properties": {
+    "algorithm": "ed448ctx",
+    "family": "SIGNATURE",
+    "properties": {
+      "unforgeability": "EUF-CMA",
+      "verification_is_public": true,
+      "signing_requires_private_key": true
+    }
+  },
+  "edge_cases": {
+    "empty_input": "valid input, produces output per specification",
+    "single_byte_input": "valid input",
+    "max_size_input": "implementation-dependent maximum",
+    "zero_length_message": "valid input, produces signature",
+    "forged_signature": "verification must reject",
+    "wrong_key_verification": "verification with wrong key must reject"
+  },
+  "performance_benchmarks": {
+    "keygen_target_ms": "1-10",
+    "sign_target_ms": "0.1-5",
+    "verify_target_ms": "0.1-10",
+    "note": "Reference targets; actual performance varies by algorithm"
+  },
+  "ground_truth_verified": true,
+  "verified_outputs": {
+    "python": {
+      "signature_hex": "0e75b4e5cb7863c121dc8f64a45d968aab3efb5420ec1ec6a994b708ef3370df0e62171aee59c47e4dc220b7569c127418619d4b208871a1801ebee46f981390614c82fc5cca9cc45c90193b5881da0ebb59619ead3bcf234a3ac9bd1a706f145463bf1f2cd9171efb17fd63f3a7bb962c00",
+      "public_key_hex": "49e4e346f05417871a613a335a59be098380aea14a65895b79b0199bbc564a1379bbaea74195ac036afa189de0072115107de732c2f6964100"
+    }
+  }
+}

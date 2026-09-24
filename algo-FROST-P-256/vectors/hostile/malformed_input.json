@@ -1,0 +1,89 @@
+{
+  "algorithm": "FROST-P-256",
+  "category": "THRESHOLD",
+  "type": "malformed_input",
+  "generated": "2026-09-24T18:26:17Z",
+  "vectors": [
+    {
+      "id": "mi-001",
+      "description": "Empty key",
+      "input": {
+        "key_hex": ""
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "mi-002",
+      "description": "Odd-length hex",
+      "input": {
+        "key_hex": "abc"
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "mi-003",
+      "description": "Non-hex chars",
+      "input": {
+        "key_hex": "ZZZZ"
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "mi-004",
+      "description": "Truncated ciphertext",
+      "input": {
+        "ct_hex": "a1b2"
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "mi-005",
+      "description": "Null bytes in ID",
+      "input": {
+        "id_hex": "0000000000"
+      },
+      "expected": "reject_or_handle"
+    },
+    {
+      "id": "mi-006",
+      "description": "Wrong key length",
+      "input": {
+        "key_hex": "aabb"
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "mi-007",
+      "description": "Corrupted sig",
+      "input": {
+        "sig_hex": "ff00ff00"
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "mi-008",
+      "description": "Invalid DER",
+      "input": {
+        "enc_hex": "3000"
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "mi-009",
+      "description": "Mismatched key/ct",
+      "input": {
+        "key_hex": "aaaa",
+        "ct_hex": "bbbb"
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "mi-010",
+      "description": "Unicode in ID",
+      "input": {
+        "id_utf8": "secret"
+      },
+      "expected": "reject"
+    }
+  ]
+}

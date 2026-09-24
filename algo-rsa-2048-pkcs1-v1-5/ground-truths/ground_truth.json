@@ -1,0 +1,51 @@
+{
+  "algorithm": "rsa-2048-pkcs1-v1-5",
+  "family": "SIGNATURE",
+  "generated_at": "2026-09-24T18:40:30Z",
+  "reference_implementations": {
+    "python": {
+      "library": "hashlib/hmac/cryptography",
+      "output": {
+        "signature_hex": "a99a83cf846789404d5356d73d7aea084088ea800522035a76d319e85a9b5efb984797c3ae67693afb5dd51ca05aba08419452c0a995e4ff2ac023326d9372fad64f756e1ffdbeca886c05d37d2ff4b961ccb55316c421b0e1722d2267c1d03516560cf9cc1e8a152b87b373f38efba343f0a9f673c1a872d1c0c14be1d80c9a5ce352a21619a8fc3270f438ed59b7e2368f078cee896db7dfda91543078dbc9682109e23f566bd3d6fa8fad958c90ace2e27b6ccc20b034a151c1491d24cbd7ada317f4bcb0eb5c316b00266b09b12c583cb85e451105c24abab27978fc1c2abe373804ef79fd09cc414d8051cc2fe79b2941a13126d0e430f7576e5aa58d81"
+      },
+      "test_input_hex": "74657374206d65737361676520666f722067726f756e64207472757468"
+    },
+    "javascript": {
+      "library": "node:crypto",
+      "reference": "node:crypto sign/verify with RSA"
+    },
+    "rust": {
+      "library": "ring/sha2/cryptography",
+      "reference": "ring/rsa crate"
+    }
+  },
+  "mathematical_properties": {
+    "algorithm": "rsa-2048-pkcs1-v1-5",
+    "family": "SIGNATURE",
+    "properties": {
+      "unforgeability": "EUF-CMA",
+      "verification_is_public": true,
+      "signing_requires_private_key": true
+    }
+  },
+  "edge_cases": {
+    "empty_input": "valid input, produces output per specification",
+    "single_byte_input": "valid input",
+    "max_size_input": "implementation-dependent maximum",
+    "zero_length_message": "valid input, produces signature",
+    "forged_signature": "verification must reject",
+    "wrong_key_verification": "verification with wrong key must reject"
+  },
+  "performance_benchmarks": {
+    "keygen_target_ms": "1-10",
+    "sign_target_ms": "0.1-5",
+    "verify_target_ms": "0.1-10",
+    "note": "Reference targets; actual performance varies by algorithm"
+  },
+  "ground_truth_verified": true,
+  "verified_outputs": {
+    "python": {
+      "signature_hex": "a99a83cf846789404d5356d73d7aea084088ea800522035a76d319e85a9b5efb984797c3ae67693afb5dd51ca05aba08419452c0a995e4ff2ac023326d9372fad64f756e1ffdbeca886c05d37d2ff4b961ccb55316c421b0e1722d2267c1d03516560cf9cc1e8a152b87b373f38efba343f0a9f673c1a872d1c0c14be1d80c9a5ce352a21619a8fc3270f438ed59b7e2368f078cee896db7dfda91543078dbc9682109e23f566bd3d6fa8fad958c90ace2e27b6ccc20b034a151c1491d24cbd7ada317f4bcb0eb5c316b00266b09b12c583cb85e451105c24abab27978fc1c2abe373804ef79fd09cc414d8051cc2fe79b2941a13126d0e430f7576e5aa58d81"
+    }
+  }
+}

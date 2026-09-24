@@ -1,0 +1,6 @@
+{
+  "seed": "abababababababababababababababababababababababababababababababab",
+  "message": "test message for ECQV-P-256",
+  "message_hex": "74657374206d65737361676520666f7220454351562d502d323536",
+  "expected_behavior": "keygen \u2192 sign \u2192 verify succeeds"
+}

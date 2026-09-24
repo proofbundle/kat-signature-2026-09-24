@@ -1,0 +1,51 @@
+{
+  "algorithm": "rsa-1024-pkcs1-v1-5-sha-1",
+  "family": "SIGNATURE",
+  "generated_at": "2026-09-24T18:40:30Z",
+  "reference_implementations": {
+    "python": {
+      "library": "hashlib/hmac/cryptography",
+      "output": {
+        "signature_hex": "2cd76bea363d0b02a6fe0d28c164578493bcd014db3e15ef13db77ae532e38450c90ea93efd784b922593874022302a13488032e10cb4e460757c0b447cf4132d978e22935a15b429c00f3f399d1c0f52f9c95d5ec45f9b2d2bc11a003095c8216afeaa8154680644c827be9da18f65334daa9ddf63a0891237862ed7984ed9b"
+      },
+      "test_input_hex": "74657374206d65737361676520666f722067726f756e64207472757468"
+    },
+    "javascript": {
+      "library": "node:crypto",
+      "reference": "node:crypto sign/verify with RSA"
+    },
+    "rust": {
+      "library": "ring/sha2/cryptography",
+      "reference": "ring/rsa crate"
+    }
+  },
+  "mathematical_properties": {
+    "algorithm": "rsa-1024-pkcs1-v1-5-sha-1",
+    "family": "SIGNATURE",
+    "properties": {
+      "unforgeability": "EUF-CMA",
+      "verification_is_public": true,
+      "signing_requires_private_key": true
+    }
+  },
+  "edge_cases": {
+    "empty_input": "valid input, produces output per specification",
+    "single_byte_input": "valid input",
+    "max_size_input": "implementation-dependent maximum",
+    "zero_length_message": "valid input, produces signature",
+    "forged_signature": "verification must reject",
+    "wrong_key_verification": "verification with wrong key must reject"
+  },
+  "performance_benchmarks": {
+    "keygen_target_ms": "1-10",
+    "sign_target_ms": "0.1-5",
+    "verify_target_ms": "0.1-10",
+    "note": "Reference targets; actual performance varies by algorithm"
+  },
+  "ground_truth_verified": true,
+  "verified_outputs": {
+    "python": {
+      "signature_hex": "2cd76bea363d0b02a6fe0d28c164578493bcd014db3e15ef13db77ae532e38450c90ea93efd784b922593874022302a13488032e10cb4e460757c0b447cf4132d978e22935a15b429c00f3f399d1c0f52f9c95d5ec45f9b2d2bc11a003095c8216afeaa8154680644c827be9da18f65334daa9ddf63a0891237862ed7984ed9b"
+    }
+  }
+}

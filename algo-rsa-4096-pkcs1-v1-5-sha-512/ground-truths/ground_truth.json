@@ -1,0 +1,51 @@
+{
+  "algorithm": "rsa-4096-pkcs1-v1-5-sha-512",
+  "family": "SIGNATURE",
+  "generated_at": "2026-09-24T18:40:30Z",
+  "reference_implementations": {
+    "python": {
+      "library": "hashlib/hmac/cryptography",
+      "output": {
+        "signature_hex": "4ac003a5e5772fc613f2f438d1203a0850bf625724646eff18cf2e168f1aec052df87f2264c6cf960992392e153e4ec5758a11c5d91dc6304324b1aaf915448cbba12f1a96673c76e0db8c6b4950053cd04e0c9a88bc6ee08237e26eae57c03d5ef7c7a59f08c31ad5ed24aaf20dc5789edefa9523b858cb40775d671859b4f9806ad1ad9de4a0165158d83377bfb9eb49e89cfd693603124ce5c32e3e42e8b750a8e0f58835a78140195c269da8bfbe7c1ad975702f4fa104ba3cc9e673667b050b3045b65dd54d53148cb228a8488272bf48f380d3b8c260b675205b10feed0c521cff36bbaf61f597b80d2b9b145e7336847a4b3c36cab6d1768f3b17b735"
+      },
+      "test_input_hex": "74657374206d65737361676520666f722067726f756e64207472757468"
+    },
+    "javascript": {
+      "library": "node:crypto",
+      "reference": "node:crypto sign/verify with RSA"
+    },
+    "rust": {
+      "library": "ring/sha2/cryptography",
+      "reference": "ring/rsa crate"
+    }
+  },
+  "mathematical_properties": {
+    "algorithm": "rsa-4096-pkcs1-v1-5-sha-512",
+    "family": "SIGNATURE",
+    "properties": {
+      "unforgeability": "EUF-CMA",
+      "verification_is_public": true,
+      "signing_requires_private_key": true
+    }
+  },
+  "edge_cases": {
+    "empty_input": "valid input, produces output per specification",
+    "single_byte_input": "valid input",
+    "max_size_input": "implementation-dependent maximum",
+    "zero_length_message": "valid input, produces signature",
+    "forged_signature": "verification must reject",
+    "wrong_key_verification": "verification with wrong key must reject"
+  },
+  "performance_benchmarks": {
+    "keygen_target_ms": "1-10",
+    "sign_target_ms": "0.1-5",
+    "verify_target_ms": "0.1-10",
+    "note": "Reference targets; actual performance varies by algorithm"
+  },
+  "ground_truth_verified": true,
+  "verified_outputs": {
+    "python": {
+      "signature_hex": "4ac003a5e5772fc613f2f438d1203a0850bf625724646eff18cf2e168f1aec052df87f2264c6cf960992392e153e4ec5758a11c5d91dc6304324b1aaf915448cbba12f1a96673c76e0db8c6b4950053cd04e0c9a88bc6ee08237e26eae57c03d5ef7c7a59f08c31ad5ed24aaf20dc5789edefa9523b858cb40775d671859b4f9806ad1ad9de4a0165158d83377bfb9eb49e89cfd693603124ce5c32e3e42e8b750a8e0f58835a78140195c269da8bfbe7c1ad975702f4fa104ba3cc9e673667b050b3045b65dd54d53148cb228a8488272bf48f380d3b8c260b675205b10feed0c521cff36bbaf61f597b80d2b9b145e7336847a4b3c36cab6d1768f3b17b735"
+    }
+  }
+}

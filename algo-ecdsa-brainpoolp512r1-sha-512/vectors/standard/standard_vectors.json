@@ -1,0 +1,6 @@
+{
+  "seed": "abababababababababababababababababababababababababababababababab",
+  "message": "test message for ECDSA-brainpoolP512r1-SHA-512",
+  "message_hex": "74657374206d65737361676520666f722045434453412d627261696e706f6f6c5035313272312d5348412d353132",
+  "expected_behavior": "keygen \u2192 sign \u2192 verify succeeds"
+}

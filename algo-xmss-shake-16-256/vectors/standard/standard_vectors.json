@@ -1,0 +1,6 @@
+{
+  "seed": "abababababababababababababababababababababababababababababababab",
+  "message": "test message for XMSS-SHAKE_16_256",
+  "message_hex": "74657374206d65737361676520666f7220584d53532d5348414b455f31365f323536",
+  "expected_behavior": "keygen \u2192 sign \u2192 verify succeeds"
+}

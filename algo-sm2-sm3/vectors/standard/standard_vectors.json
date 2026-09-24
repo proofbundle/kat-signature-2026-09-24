@@ -1,0 +1,6 @@
+{
+  "seed": "abababababababababababababababababababababababababababababababab",
+  "message": "test message for SM2-SM3",
+  "message_hex": "74657374206d65737361676520666f7220534d322d534d33",
+  "expected_behavior": "keygen \u2192 sign \u2192 verify succeeds"
+}

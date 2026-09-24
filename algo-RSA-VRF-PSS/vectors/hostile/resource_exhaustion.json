@@ -1,0 +1,56 @@
+{
+  "algorithm": "RSA-VRF-PSS",
+  "category": "VRF",
+  "type": "resource_exhaustion",
+  "generated": "2026-09-24T18:26:17Z",
+  "vectors": [
+    {
+      "id": "re-001",
+      "description": "Oversized 1MB",
+      "input": {
+        "size": 1048576
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "re-002",
+      "description": "Max identity",
+      "input": {
+        "size": 65536
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "re-003",
+      "description": "Deep recursion",
+      "input": {
+        "depth": 1000
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "re-004",
+      "description": "Memory exhaustion",
+      "input": {
+        "alloc": 4294967296
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "re-005",
+      "description": "CPU exhaustion",
+      "input": {
+        "iter": 10000000
+      },
+      "expected": "bounded"
+    },
+    {
+      "id": "re-006",
+      "description": "Large attribute count",
+      "input": {
+        "count": 100000
+      },
+      "expected": "reject"
+    }
+  ]
+}

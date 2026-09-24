@@ -1,0 +1,180 @@
+{
+  "algorithm": "RSA-4096-PKCS1-v1_5",
+  "version": "1.0.0",
+  "generated": "2026-09-24T18:14:07.779425+00:00",
+  "type": "hostile",
+  "categories": {
+    "malformed_input": [
+      {
+        "id": "RSA-4096-PKCS1-v1_5-HST-MAL-001",
+        "description": "Empty ciphertext to decrypt",
+        "input": "",
+        "expectedBehavior": "reject with error"
+      },
+      {
+        "id": "RSA-4096-PKCS1-v1_5-HST-MAL-002",
+        "description": "Single byte ciphertext (too short)",
+        "input": "ff",
+        "expectedBehavior": "reject with error"
+      },
+      {
+        "id": "RSA-4096-PKCS1-v1_5-HST-MAL-003",
+        "description": "Ciphertext with invalid padding structure",
+        "input": "00ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "expectedBehavior": "reject with padding error"
+      },
+      {
+        "id": "RSA-4096-PKCS1-v1_5-HST-MAL-004",
+        "description": "Ciphertext exceeding modulus (RSA)",
+        "input": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "expectedBehavior": "reject with error"
+      }
+    ],
+    "boundary_conditions": [
+      {
+        "id": "RSA-4096-PKCS1-v1_5-HST-BC-001",
+        "description": "Zero-length public key",
+        "expectedBehavior": "reject key validation"
+      },
+      {
+        "id": "RSA-4096-PKCS1-v1_5-HST-BC-002",
+        "description": "Public key at exact boundary (2^keyBits - 1)",
+        "expectedBehavior": "accept if valid, reject if not on curve/group"
+      },
+      {
+        "id": "RSA-4096-PKCS1-v1_5-HST-BC-003",
+        "description": "Public key at 2^keyBits (just over boundary)",
+        "expectedBehavior": "reject"
+      },
+      {
+        "id": "RSA-4096-PKCS1-v1_5-HST-BC-004",
+        "description": "Plaintext at maximum allowed length",
+        "expectedBehavior": "encrypt successfully"
+      },
+      {
+        "id": "RSA-4096-PKCS1-v1_5-HST-BC-005",
+        "description": "Plaintext one byte over maximum",
+        "expectedBehavior": "reject with error"
+      }
+    ],
+    "known_attacks": [
+      {
+        "id": "RSA-4096-PKCS1-v1_5-HST-KA-001",
+        "description": "Bleichenbacher padding oracle probe - invalid PKCS#1 v1.5 format",
+        "input": "00010000000000000000ffffffffffffffffffff",
+        "expectedBehavior": "uniform error response, no oracle leak"
+      },
+      {
+        "id": "RSA-4096-PKCS1-v1_5-HST-KA-002",
+        "description": "Manger oracle probe - OAEP specific",
+        "expectedBehavior": "constant-time rejection"
+      },
+      {
+        "id": "RSA-4096-PKCS1-v1_5-HST-KA-003",
+        "description": "Small subgroup confinement (DH/ECDH)",
+        "expectedBehavior": "validate point order before computation"
+      },
+      {
+        "id": "RSA-4096-PKCS1-v1_5-HST-KA-004",
+        "description": "Invalid curve attack (ECDH)",
+        "expectedBehavior": "validate point is on correct curve"
+      },
+      {
+        "id": "RSA-4096-PKCS1-v1_5-HST-KA-005",
+        "description": "Common modulus attack (RSA with same n, different e)",
+        "expectedBehavior": "implementation does not reuse moduli"
+      }
+    ],
+    "related_keys": [
+      {
+        "id": "RSA-4096-PKCS1-v1_5-HST-RK-001",
+        "description": "Decryption with wrong key (adjacent key)",
+        "expectedBehavior": "decryption fails or produces garbage"
+      },
+      {
+        "id": "RSA-4096-PKCS1-v1_5-HST-RK-002",
+        "description": "Key with known relationship to valid key",
+        "expectedBehavior": "does not leak information about correct key"
+      },
+      {
+        "id": "RSA-4096-PKCS1-v1_5-HST-RK-003",
+        "description": "Private key derived from public key (impossible)",
+        "expectedBehavior": "computationally infeasible"
+      }
+    ],
+    "chosen_input": [
+      {
+        "id": "RSA-4096-PKCS1-v1_5-HST-CI-001",
+        "description": "Chosen ciphertext attack - adaptive queries",
+        "expectedBehavior": "no information leakage"
+      },
+      {
+        "id": "RSA-4096-PKCS1-v1_5-HST-CI-002",
+        "description": "Chosen plaintext - detect deterministic patterns",
+        "expectedBehavior": "randomized encryption prevents pattern detection"
+      },
+      {
+        "id": "RSA-4096-PKCS1-v1_5-HST-CI-003",
+        "description": "Replay of previously seen ciphertext",
+        "expectedBehavior": "no information gained"
+      }
+    ],
+    "state_manipulation": [
+      {
+        "id": "RSA-4096-PKCS1-v1_5-HST-SM-001",
+        "description": "RNG state rollback between keygen calls",
+        "expectedBehavior": "produces different keys (forward secrecy)"
+      },
+      {
+        "id": "RSA-4096-PKCS1-v1_5-HST-SM-002",
+        "description": "Partial key overwrite during operation",
+        "expectedBehavior": "detect corruption and fail safely"
+      },
+      {
+        "id": "RSA-4096-PKCS1-v1_5-HST-SM-003",
+        "description": "Use-after-free of key material",
+        "expectedBehavior": "memory safety prevents access"
+      }
+    ],
+    "resource_exhaustion": [
+      {
+        "id": "RSA-4096-PKCS1-v1_5-HST-RE-001",
+        "description": "Extremely large ciphertext (DoS)",
+        "input_size": "1GB",
+        "expectedBehavior": "reject with size limit error"
+      },
+      {
+        "id": "RSA-4096-PKCS1-v1_5-HST-RE-002",
+        "description": "Millions of sequential decrypt attempts",
+        "expectedBehavior": "rate limiting or constant-time rejection"
+      },
+      {
+        "id": "RSA-4096-PKCS1-v1_5-HST-RE-003",
+        "description": "Concurrent keygen causing memory exhaustion",
+        "expectedBehavior": "bounded allocation"
+      }
+    ],
+    "protocol_violations": [
+      {
+        "id": "RSA-4096-PKCS1-v1_5-HST-PV-001",
+        "description": "Encrypt with private key instead of public key",
+        "expectedBehavior": "reject or produce invalid output"
+      },
+      {
+        "id": "RSA-4096-PKCS1-v1_5-HST-PV-002",
+        "description": "Decrypt with public key instead of private key",
+        "expectedBehavior": "reject with error"
+      },
+      {
+        "id": "RSA-4096-PKCS1-v1_5-HST-PV-003",
+        "description": "Use expired/revoked key material",
+        "expectedBehavior": "check key validity period"
+      },
+      {
+        "id": "RSA-4096-PKCS1-v1_5-HST-PV-004",
+        "description": "Mix parameters from different algorithm instances",
+        "expectedBehavior": "parameter validation rejects mismatch"
+      }
+    ]
+  }
+}

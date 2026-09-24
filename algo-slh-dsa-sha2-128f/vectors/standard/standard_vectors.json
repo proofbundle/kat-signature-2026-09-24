@@ -1,0 +1,6 @@
+{
+  "seed": "abababababababababababababababababababababababababababababababab",
+  "message": "test message for SLH-DSA-SHA2-128f",
+  "message_hex": "74657374206d65737361676520666f7220534c482d4453412d534841322d31323866",
+  "expected_behavior": "keygen \u2192 sign \u2192 verify succeeds"
+}

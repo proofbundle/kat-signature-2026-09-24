@@ -1,0 +1,78 @@
+{
+  "algorithm": "FROST-Ed448",
+  "category": "THRESHOLD",
+  "type": "known_attacks",
+  "generated": "2026-09-24T18:26:17Z",
+  "vectors": [
+    {
+      "id": "ka-001",
+      "description": "Related-key XOR",
+      "input": {
+        "k1": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "k2": "5555555555555555555555555555555555555555555555555555555555555555"
+      },
+      "expected": "no_leak"
+    },
+    {
+      "id": "ka-002",
+      "description": "Related-key add",
+      "input": {
+        "k1": "0000000000000000000000000000000000000000000000000000000000000001",
+        "k2": "0000000000000000000000000000000000000000000000000000000000000002"
+      },
+      "expected": "no_leak"
+    },
+    {
+      "id": "ka-003",
+      "description": "Chosen-identity",
+      "input": {
+        "id1": "616c696365",
+        "id2": "616c696366"
+      },
+      "expected": "no_leak"
+    },
+    {
+      "id": "ka-004",
+      "description": "Birthday attack",
+      "input": {
+        "iter": 65536
+      },
+      "expected": "no_collision"
+    },
+    {
+      "id": "ka-005",
+      "description": "Replay attack",
+      "input": {
+        "ct": "a1b2c3d4",
+        "count": 2
+      },
+      "expected": "detect"
+    },
+    {
+      "id": "ka-006",
+      "description": "Length extension",
+      "input": {
+        "msg": "deadbeef",
+        "ext": "cafebabe"
+      },
+      "expected": "reject"
+    },
+    {
+      "id": "ka-007",
+      "description": "Padding oracle",
+      "input": {
+        "ct": "a1b2c3d4e5f6a7b8",
+        "pos": 15
+      },
+      "expected": "no_oracle"
+    },
+    {
+      "id": "ka-008",
+      "description": "Timing attack",
+      "input": {
+        "iter": 1000000
+      },
+      "expected": "constant_time"
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "seed": "abababababababababababababababababababababababababababababababab",
+  "message": "test message for RSA-2048-PSS-SHA-256",
+  "message_hex": "74657374206d65737361676520666f72205253412d323034382d5053532d5348412d323536",
+  "expected_behavior": "keygen \u2192 sign \u2192 verify succeeds"
+}
