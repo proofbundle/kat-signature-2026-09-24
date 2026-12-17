@@ -1,0 +1,17 @@
+{
+ "folder": "algo-uov",
+ "family": "SIGNATURE",
+ "python_ground_truth": "not_implemented",
+ "standard_vector_count": 0,
+ "repeated_byte_filler_count": 0,
+ "hostile_file_count": 1,
+ "hostile_files": [
+  {
+   "file": "hostile_vectors.json",
+   "entries": 19,
+   "entries_with_expected_output_hex": 0,
+   "first_entry_description": "Empty message input"
+  }
+ ],
+ "verifiable_in_folder": false
+}

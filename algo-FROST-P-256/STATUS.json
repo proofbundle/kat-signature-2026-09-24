@@ -1,0 +1,47 @@
+{
+ "folder": "algo-FROST-P-256",
+ "family": "SIGNATURE",
+ "python_ground_truth": "not_implemented",
+ "standard_vector_count": 10,
+ "repeated_byte_filler_count": 3,
+ "hostile_file_count": 6,
+ "hostile_files": [
+  {
+   "file": "boundary_conditions.json",
+   "entries": 10,
+   "entries_with_expected_output_hex": 0,
+   "first_entry_description": "Zero-length msg"
+  },
+  {
+   "file": "known_attacks.json",
+   "entries": 8,
+   "entries_with_expected_output_hex": 0,
+   "first_entry_description": "Related-key XOR"
+  },
+  {
+   "file": "malformed_input.json",
+   "entries": 10,
+   "entries_with_expected_output_hex": 0,
+   "first_entry_description": "Empty key"
+  },
+  {
+   "file": "protocol_violations.json",
+   "entries": 6,
+   "entries_with_expected_output_hex": 0,
+   "first_entry_description": "Decrypt without key"
+  },
+  {
+   "file": "resource_exhaustion.json",
+   "entries": 6,
+   "entries_with_expected_output_hex": 0,
+   "first_entry_description": "Oversized 1MB"
+  },
+  {
+   "file": "state_manipulation.json",
+   "entries": 5,
+   "entries_with_expected_output_hex": 0,
+   "first_entry_description": "Nonce reuse"
+  }
+ ],
+ "verifiable_in_folder": false
+}
